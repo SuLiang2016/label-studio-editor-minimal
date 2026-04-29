@@ -1,0 +1,67 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "OCR 文字区域转写",
+      "description": "框选图片中的文字区域，区分印刷文本与手写文本，并填写逐区域转写。",
+      "kind": "Image OCR",
+      "label_config": "<View>\n  <Image name=\"image\" value=\"$ocr\"/>\n\n  <Labels name=\"label\" toName=\"image\">\n    <Label value=\"Text\" background=\"green\"/>\n    <Label value=\"Handwriting\" background=\"blue\"/>\n  </Labels>\n\n  <Rectangle name=\"bbox\" toName=\"image\" strokeWidth=\"3\"/>\n  <Polygon name=\"poly\" toName=\"image\" strokeWidth=\"3\"/>\n\n  <TextArea name=\"transcription\" toName=\"image\"\n            editable=\"true\"\n            perRegion=\"true\"\n            required=\"true\"\n            maxSubmissions=\"1\"\n            rows=\"5\"\n            placeholder=\"Recognized Text\"\n            displayMode=\"region-list\"/>\n</View>"
+    },
+    {
+      "id": 2,
+      "title": "图片分类",
+      "description": "给整张图片选择业务类别，可作为 Frank 场景验证版的图片样本加工示例。",
+      "kind": "Image Classification",
+      "label_config": "<View>\n  <Image name=\"image\" value=\"$image\"/>\n  <Choices name=\"category\" toName=\"image\" choice=\"single\" showInLine=\"true\">\n    <Choice value=\"Invoice\"/>\n    <Choice value=\"Screenshot\"/>\n    <Choice value=\"Document\"/>\n  </Choices>\n</View>"
+    },
+    {
+      "id": 3,
+      "title": "文本情感分类",
+      "description": "给文本样本选择情感倾向，展示非图片数据也可以走同一套编辑器与接口。",
+      "kind": "Text Classification",
+      "label_config": "<View>\n  <Text name=\"text\" value=\"$text\"/>\n  <Choices name=\"sentiment\" toName=\"text\" choice=\"single\" showInLine=\"true\">\n    <Choice value=\"Positive\"/>\n    <Choice value=\"Neutral\"/>\n    <Choice value=\"Negative\"/>\n  </Choices>\n</View>"
+    },
+    {
+      "id": 4,
+      "title": "图片区域标注",
+      "description": "在真实图片上用多边形圈选鸟和树叶区域。",
+      "kind": "Image Annotation",
+      "label_config": "<View>\n  <Image name=\"image\" value=\"$image\"/>\n\n  <Labels name=\"label\" toName=\"image\">\n    <Label value=\"鸟\" background=\"#e74c3c\"/>\n    <Label value=\"树叶\" background=\"#2ecc71\"/>\n  </Labels>\n\n  <Polygon name=\"polygon\" toName=\"image\" strokeWidth=\"3\"/>\n</View>"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 101,
+      "project": 1,
+      "data": {
+        "ocr": "/samples/ocr-demo.svg"
+      },
+      "predictions": []
+    },
+    {
+      "id": 201,
+      "project": 2,
+      "data": {
+        "image": "/samples/document-demo.svg"
+      },
+      "predictions": []
+    },
+    {
+      "id": 301,
+      "project": 3,
+      "data": {
+        "text": "The OCR pipeline handled scanned receipts well, but handwritten signatures still need manual review."
+      },
+      "predictions": []
+    },
+    {
+      "id": 401,
+      "project": 4,
+      "data": {
+        "image": "/samples/image-annotation-demo.jpg"
+      },
+      "predictions": []
+    }
+  ],
+  "annotations": []
+}

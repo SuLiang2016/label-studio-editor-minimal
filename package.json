@@ -1,0 +1,26 @@
+{
+  "name": "label-studio-editor-minimal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React host for a separated Label Studio editor with compatible annotation APIs.",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:api": "node server/server.js",
+    "dev:web": "vite --host 0.0.0.0 --port 5174",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4174",
+    "start": "node server/server.js",
+    "check": "node --check server/server.js && node --check scripts/dev.js"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "vite": "^7.1.12",
+    "typescript": "^5.8.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "lucide-react": "^0.468.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
